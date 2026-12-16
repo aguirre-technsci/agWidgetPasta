@@ -566,7 +566,7 @@ namespace AgWidgetPasta
                 if (isLink && move)
                 {
                     // Sem permissão para tirar da origem (ex.: área de trabalho pública), copia
-                    try { File.Move(src, dest); }
+                    try { File.Move(src, dest); Native.ShellMoved(src, dest); }
                     catch (Exception) { if (!File.Exists(dest)) File.Copy(src, dest); }
                 }
                 else if (isLink) File.Copy(src, dest);

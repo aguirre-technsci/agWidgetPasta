@@ -24,6 +24,7 @@ Atualizar a cada entrega. Última atualização: 2026-12-15 (0.4.1).
 
 ## Checklist manual (Windows)
 - [ ] `Instalar.cmd` compila sem erro e cria o ícone; o ícone abre a janela
+- [ ] Soltar um atalho da área de trabalho no ícone do widget: o atalho some de lá na hora, sem F5
 - [ ] `tests\Verificar.ps1` termina em "Tudo certo", incluindo "compilação completa"
 - [ ] Abertura medida com `AGW_TRACE=1`, comparada com ~2 s
 - [ ] Na abertura, as linhas entram já com ícone; numa pasta grande, o `›` e os ícones fora da tela chegam sem travar a cascata

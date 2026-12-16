@@ -2,6 +2,9 @@
 
 ## [Não lançado]
 
+### Corrigido
+- Atalho movido da área de trabalho para o ícone do widget só sumia de lá depois do F5: `File.Move` não avisa o Explorer. Agora `Native.ShellMoved` envia `SHChangeNotify` (apagado na origem, criado no destino, pasta atualizada). Não compilado nem testado no Windows.
+
 ### 2026-12-15 · 0.4.1
 Não compilado nem aberto no Windows (checklist no STATE).
 

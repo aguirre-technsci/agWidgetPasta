@@ -27,6 +27,22 @@ namespace AgWidgetPasta
         [DllImport("kernel32.dll")] static extern bool ReadProcessMemory(IntPtr p, IntPtr a, byte[] b, IntPtr size, IntPtr done);
         [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
         [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr h);
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)] static extern void SHChangeNotify(int evt, uint flags, string item1, string item2);
+
+        // File.Move não avisa o Explorer; sem isto a área de trabalho só atualiza com F5.
+        // Chame depois de mover (from = origem, to = destino) ou de criar (from = null).
+        public static void ShellMoved(string from, string to)
+        {
+            const uint PATH = 0x0005 | 0x2000;   // SHCNF_PATHW | SHCNF_FLUSHNOWAIT
+            try
+            {
+                if (from != null) SHChangeNotify(0x00000004, PATH, from, null);          // SHCNE_DELETE
+                if (to != null) SHChangeNotify(0x00000002, PATH, to, null);              // SHCNE_CREATE
+                string dir = System.IO.Path.GetDirectoryName(from ?? to);
+                if (dir != null) SHChangeNotify(0x00001000, PATH, dir, null);            // SHCNE_UPDATEDIR
+            }
+            catch (Exception) { }   // só cosmético: nunca derruba a ação
+        }
 
         // Botão esquerdo ou direito apertado (pode ser um arrasto vindo de outro programa)
         public static bool MouseDown()
