@@ -59,7 +59,7 @@ Variável `AGW_TRACE=1`: grava os tempos de abertura em `%TEMP%\agw-trace.txt`.
 - Posição ao lado do ícone: pergunta à lista de ícones do Explorer (`Native.IconRect`): abre o `explorer.exe` com permissão de leitura e escrita de memória, reserva um buffer nele (`VirtualAllocEx`), grava e lê nesse buffer (`WriteProcessMemory`, `ReadProcessMemory`) e o libera. Os deslocamentos da estrutura `LVITEM` valem para Windows de 64 bits; em 32 bits o ícone não é achado e a janela abre no cursor. Antivírus pode desconfiar de um `.exe` sem assinatura que faz isso.
 - Compilação na instalação: depende do csc.exe e das DLLs do WPF do Windows; o código foi conferido só contra um stub, então o primeiro erro de compilação real aparece no `Instalar`.
 - Manifesto DPI do sistema: posição certa em um monitor ou em vários com a mesma escala; escalas diferentes entre monitores não tratadas.
-- Arrastar para a janela: ao perder o foco com o botão apertado, um temporizador espera soltar antes de fechar.
+- Arrastar para a janela: ao perder o foco com o botão apertado, um temporizador (20 ms) espera soltar. Soltou fora da janela: fecha na hora; soltou sobre ela: espera ~240 ms para o Drop chegar.
 
 ## 9. Testes
 `tests/Verificar.ps1` confere sintaxe dos scripts, XAML, manifesto, compila e roda `tests/Tests.cs` (Core.cs) e, no Windows, faz a compilação completa; fora dele confere o App.cs contra `tests/stub-wpf.cs`. Tela, mouse, COM e Lixeira: checklist no STATE.

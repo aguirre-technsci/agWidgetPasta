@@ -237,12 +237,15 @@ namespace AgWidgetPasta
             w.PreviewKeyDown += OnKey;
             w.Closing += delegate { closing = true; };
 
-            // Clicar fora fecha. Com o botão apertado pode ser um arrasto vindo para cá: espera soltar
-            watch = new DispatcherTimer(); watch.Interval = TimeSpan.FromMilliseconds(250);
+            // Clicar fora fecha. Com o botão apertado pode ser um arrasto vindo para cá: espera soltar.
+            // Soltou com o cursor fora da janela: fecha na hora. Soltou sobre ela: dá tempo de o Drop chegar.
+            watch = new DispatcherTimer(); watch.Interval = TimeSpan.FromMilliseconds(20);
             watch.Tick += delegate
             {
                 if (MouseDown()) { released = 0; return; }
-                if (++released >= 2) { watch.Stop(); if (!w.IsActive) ClosePopup(); }
+                released++;
+                if (w.IsActive) { watch.Stop(); return; }
+                if (released >= (CursorOverWindow() ? 12 : 1)) { watch.Stop(); ClosePopup(); }
             };
             w.Deactivated += delegate
             {
@@ -254,6 +257,18 @@ namespace AgWidgetPasta
             {
                 if (haveArea) w.Top = Math.Max(min.Y, Math.Min(w.Top, max.Y - w.ActualHeight));
             };
+        }
+
+        // Cursor sobre a janela? Na dúvida diz que sim, e o fechamento espera como antes
+        bool CursorOverWindow()
+        {
+            try
+            {
+                int[] c = Native.CursorPos();
+                Point p = PresentationSource.FromVisual(w).CompositionTarget.TransformFromDevice.Transform(new Point(c[0], c[1]));
+                return p.X >= w.Left && p.X <= w.Left + w.ActualWidth && p.Y >= w.Top && p.Y <= w.Top + w.ActualHeight;
+            }
+            catch (Exception) { return true; }
         }
 
         static bool MouseDown()

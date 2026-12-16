@@ -33,7 +33,7 @@ Atualizar a cada entrega. Última atualização: 2026-12-15 (0.4.1).
 - [ ] Posição ao lado do ícone certa (escala 100% e acima); se não achar o ícone, abre no cursor e avisa
 - [ ] Digitar "po", apagar, digitar outra coisa
 - [ ] Delete e menu "Lixeira": pergunta antes, "Não" não apaga, widget continua aberto
-- [ ] Clicar fora fecha
+- [ ] Clicar fora fecha logo ao soltar o botão (sem atraso perceptível)
 - [ ] Arrastar um arquivo do Explorador para a janela copia o atalho (e clicar fora ainda fecha)
 - [ ] Soltar arquivos no ícone adiciona (atalhos `.lnk` são movidos)
 - [ ] Entrar em pasta grande perto do rodapé: janela não sai da tela

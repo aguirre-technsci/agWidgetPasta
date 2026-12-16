@@ -2,6 +2,9 @@
 
 ## [Não lançado]
 
+### Alterado
+- Clicar fora fecha o widget logo após soltar o botão (antes esperava 0,5 a 0,75 s por causa da checagem de arrasto). Soltar sobre a janela mantém a espera, para o arquivo arrastado não se perder. Não compilado nem testado no Windows.
+
 ### Corrigido
 - Atalho movido da área de trabalho para o ícone do widget só sumia de lá depois do F5: `File.Move` não avisa o Explorer. Agora `Native.ShellMoved` envia `SHChangeNotify` (apagado na origem, criado no destino, pasta atualizada). Não compilado nem testado no Windows.
 
