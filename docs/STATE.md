@@ -34,6 +34,7 @@ Atualizar a cada entrega. Última atualização: 2026-12-15 (0.4.1).
 - [ ] Digitar "po", apagar, digitar outra coisa
 - [ ] Delete e menu "Lixeira": pergunta antes, "Não" não apaga, widget continua aberto
 - [ ] Clicar fora fecha logo ao soltar o botão (sem atraso perceptível)
+- [ ] Ao fechar (clique fora, Esc, Enter), a janela sobe e some em ~100 ms; com animações desligadas no Windows, fecha seco
 - [ ] Arrastar um arquivo do Explorador para a janela copia o atalho (e clicar fora ainda fecha)
 - [ ] Soltar arquivos no ícone adiciona (atalhos `.lnk` são movidos)
 - [ ] Entrar em pasta grande perto do rodapé: janela não sai da tela

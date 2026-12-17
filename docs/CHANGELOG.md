@@ -3,6 +3,7 @@
 ## [Não lançado]
 
 ### Alterado
+- Saída animada ao fechar: a janela sobe 6 px e some em 100 ms (antes era um corte de um quadro, quase sem transição, contra ~420 ms da entrada). Fica sem clique desde o primeiro quadro. Respeita "animações" desligado no Windows. Não compilado nem testado no Windows.
 - Clicar fora fecha o widget logo após soltar o botão (antes esperava 0,5 a 0,75 s por causa da checagem de arrasto). Soltar sobre a janela mantém a espera, para o arquivo arrastado não se perder. Não compilado nem testado no Windows.
 
 ### Corrigido

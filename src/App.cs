@@ -337,7 +337,23 @@ namespace AgWidgetPasta
         {
             if (closing) return;
             closing = true;
-            w.Close();
+            if (!animate || w.Opacity < 0.05) { w.Close(); return; }
+            // Saída curta (100 ms), mais rápida que a entrada: a janela sobe 6 px e some, o inverso da chegada.
+            // Fora do alcance do mouse desde o primeiro quadro, para um segundo clique cair na área de trabalho.
+            try
+            {
+                w.IsHitTestVisible = false;
+                if (ease == null) { ease = new CubicEase(); ease.Freeze(); }
+                Duration span = new Duration(TimeSpan.FromMilliseconds(100));
+                FrameworkElement root = (FrameworkElement)w.Content;
+                TranslateTransform move = new TranslateTransform(); root.RenderTransform = move;
+                DoubleAnimation fade = new DoubleAnimation(w.Opacity, 0, span); fade.EasingFunction = ease;
+                DoubleAnimation slide = new DoubleAnimation(0, -6, span); slide.EasingFunction = ease;
+                fade.Completed += delegate { try { w.Close(); } catch (Exception) { } };
+                move.BeginAnimation(TranslateTransform.YProperty, slide);
+                w.BeginAnimation(UIElement.OpacityProperty, fade);
+            }
+            catch (Exception) { w.Close(); }
         }
 
         static string Leaf(string path)

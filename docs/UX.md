@@ -1,7 +1,7 @@
 # Tela e uso
 
 ## 1. Onde abre
-Ao lado do ícone na área de trabalho; sem ícone localizado, no cursor. Clicar fora fecha. A janela aparece já completa, com a cascata de entrada; o texto digitado antes disso é aplicado.
+Ao lado do ícone na área de trabalho; sem ícone localizado, no cursor. Clicar fora fecha, com uma saída de 100 ms (some subindo 6 px; sem animações no Windows, fecha direto). A janela aparece já completa, com a cascata de entrada; o texto digitado antes disso é aplicado.
 
 ## 2. Janela
 De cima para baixo: nome do widget (ou `‹ pasta`), pesquisa, lista, "Abrir no Explorador", aviso.
