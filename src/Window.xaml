@@ -25,6 +25,28 @@
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
+  <Style x:Key="PageBtn" TargetType="RepeatButton">
+   <Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="8"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+    <Grid Background="Transparent">
+     <Track x:Name="PART_Track" IsDirectionReversed="True">
+      <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource PageBtn}"/></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb">
+       <Border x:Name="t" Margin="2.5,2" CornerRadius="1.5" Background="$dim" Opacity="0.35"/>
+       <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Opacity" Value="0.65"/><Setter TargetName="t" Property="Margin" Value="1,2"/><Setter TargetName="t" Property="CornerRadius" Value="3"/></Trigger>
+        <Trigger Property="IsDragging" Value="True"><Setter TargetName="t" Property="Opacity" Value="0.9"/></Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource PageBtn}"/></Track.IncreaseRepeatButton>
+     </Track>
+    </Grid>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
   <Style TargetType="ContextMenu">
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
     <Border Background="$bg" BorderBrush="$line" BorderThickness="1" CornerRadius="8" Padding="4" MinWidth="200"><StackPanel IsItemsHost="True"/></Border>

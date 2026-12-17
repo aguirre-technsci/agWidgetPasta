@@ -2,12 +2,14 @@
 
 ## [Não lançado]
 
+### Corrigido
+- Soltar um atalho que já existe na pasta não copiava nem movia: era pulado com "Já existia" e a origem ficava na área de trabalho. Agora atalho com o mesmo nome substitui o da pasta e sai da origem. Arquivo ou pasta que vira atalho só substitui se apontar para o mesmo lugar; apontando para outro, entra como "x (2)". Não compilado nem testado no Windows.
+- Atalho movido da área de trabalho para o ícone do widget só sumia de lá depois do F5: `File.Move` não avisa o Explorer. Agora `Native.ShellMoved` envia `SHChangeNotify` (apagado na origem, criado no destino, pasta atualizada). Não compilado nem testado no Windows.
+
 ### Alterado
+- Barra de rolagem própria: fina (3 px em repouso, 6 px com o mouse em cima), arredondada, na cor do tema, sem setas.
 - Saída animada ao fechar: a janela sobe 6 px e some em 100 ms (antes era um corte de um quadro, quase sem transição, contra ~420 ms da entrada). Fica sem clique desde o primeiro quadro. Respeita "animações" desligado no Windows. Não compilado nem testado no Windows.
 - Clicar fora fecha o widget logo após soltar o botão (antes esperava 0,5 a 0,75 s por causa da checagem de arrasto). Soltar sobre a janela mantém a espera, para o arquivo arrastado não se perder. Não compilado nem testado no Windows.
-
-### Corrigido
-- Atalho movido da área de trabalho para o ícone do widget só sumia de lá depois do F5: `File.Move` não avisa o Explorer. Agora `Native.ShellMoved` envia `SHChangeNotify` (apagado na origem, criado no destino, pasta atualizada). Não compilado nem testado no Windows.
 
 ### 2026-12-15 · 0.4.1
 Não compilado nem aberto no Windows (checklist no STATE).

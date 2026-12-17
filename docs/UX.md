@@ -19,7 +19,7 @@ De cima para baixo: nome do widget (ou `‹ pasta`), pesquisa, lista, "Abrir no 
 | Delete (barra vazia) | pergunta e manda para a Lixeira |
 | botão direito | fixar, renomear, abrir local, Lixeira |
 | Ctrl+V, arrastar para a janela | adiciona uma cópia |
-| soltar no ícone | adiciona (atalhos são movidos) |
+| soltar no ícone | adiciona (atalhos são movidos; o de mesmo nome na pasta é substituído) |
 
 ## 4. Mensagens
 Curtas, na janela, com o que houve. Lista de situações em ARCHITECTURE §7.

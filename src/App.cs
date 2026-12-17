@@ -580,30 +580,38 @@ namespace AgWidgetPasta
         string AddItems(IEnumerable<string> paths, bool move)
         {
             if (!Directory.Exists(current)) return "Pasta não encontrada: " + current;
-            List<string> skipped = new List<string>();
             foreach (string src in paths)
             {
                 string source = src;
                 bool isLink = Naming.IsLink(src);
                 string baseName = Naming.ShortcutBase(src, Directory.Exists(src));
+                // Atalho com o mesmo nome substitui o que já está na pasta. Para um arquivo ou pasta
+                // que vira atalho, só substitui se apontar para o mesmo lugar; senão entra como "x (2)".
                 string dest;
                 if (isLink)
-                    dest = Naming.FreePath(current, baseName, Path.GetExtension(src), delegate(string d)
-                    { try { return Naming.SameContent(d, source); } catch (Exception) { return false; } });
+                    dest = Naming.WritePath(current, baseName, Path.GetExtension(src), delegate(string d) { return true; });
                 else
-                    dest = Naming.FreePath(current, baseName, ".lnk", delegate(string d)
+                    dest = Naming.WritePath(current, baseName, ".lnk", delegate(string d)
                     { try { return string.Equals(Lnk.Target(d), source, StringComparison.OrdinalIgnoreCase); } catch (Exception) { return false; } });
-                if (dest == null) { skipped.Add(baseName); continue; }
+                if (isLink && string.Equals(Path.GetFullPath(src), Path.GetFullPath(dest), StringComparison.OrdinalIgnoreCase)) continue;
                 if (isLink && move)
                 {
-                    // Sem permissão para tirar da origem (ex.: área de trabalho pública), copia
-                    try { File.Move(src, dest); Native.ShellMoved(src, dest); }
-                    catch (Exception) { if (!File.Exists(dest)) File.Copy(src, dest); }
+                    // Sem permissão para tirar da origem (ex.: área de trabalho pública), copia por cima
+                    try { Clear(dest); File.Move(src, dest); Native.ShellMoved(src, dest); }
+                    catch (Exception) { Clear(dest); File.Copy(src, dest, true); }
                 }
-                else if (isLink) File.Copy(src, dest);
+                else if (isLink) { Clear(dest); File.Copy(src, dest, true); }
                 else Lnk.Create(dest, src);
             }
-            return skipped.Count > 0 ? "Já existia e não foi adicionado: " + string.Join(", ", skipped.ToArray()) : "";
+            return "";
+        }
+
+        // Tira o somente-leitura de um arquivo que vai ser substituído; File.Move exige o destino livre
+        static void Clear(string dest)
+        {
+            if (!File.Exists(dest)) return;
+            File.SetAttributes(dest, FileAttributes.Normal);
+            File.Delete(dest);
         }
 
         void ShowMenu(ListBoxItem item)

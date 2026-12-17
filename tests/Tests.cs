@@ -48,11 +48,13 @@ static class Tests
         string dir = Temp();
         try
         {
-            string first = Naming.FreePath(dir, "relatorio", ".lnk", delegate(string d) { return false; });
+            string first = Naming.WritePath(dir, "relatorio", ".lnk", delegate(string d) { return false; });
             File.WriteAllText(first, "docx");
-            string second = Naming.FreePath(dir, "relatorio", ".lnk", delegate(string d) { return false; });
+            string second = Naming.WritePath(dir, "relatorio", ".lnk", delegate(string d) { return false; });
             Check("segundo nome igual vira (2)", Path.GetFileName(second) == "relatorio (2).lnk");
-            Check("item repetido não entra", Naming.FreePath(dir, "relatorio", ".lnk", delegate(string d) { return true; }) == null);
+            Check("item repetido é substituído", Naming.WritePath(dir, "relatorio", ".lnk", delegate(string d) { return true; }) == first);
+            File.WriteAllText(second, "docx");
+            Check("substitui o (2) quando é ele o repetido", Naming.WritePath(dir, "relatorio", ".lnk", delegate(string d) { return d == second; }) == second);
 
             // fixados
             File.WriteAllText(Path.Combine(dir, "b.lnk"), "");

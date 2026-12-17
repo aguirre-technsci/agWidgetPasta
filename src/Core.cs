@@ -58,14 +58,14 @@ namespace AgWidgetPasta
             return b.Length > 0 ? b : leaf;
         }
 
-        // Primeiro nome livre: "x", "x (2)"... Devolve null se "same" disser que o item já está lá.
-        public static string FreePath(string dir, string baseName, string ext, Func<string, bool> same)
+        // Onde gravar: o primeiro nome livre ("x", "x (2)"...) ou o do item que "replace" manda substituir.
+        public static string WritePath(string dir, string baseName, string ext, Func<string, bool> replace)
         {
             int n = 1;
             string dest = Path.Combine(dir, baseName + ext);
             while (File.Exists(dest) || Directory.Exists(dest))
             {
-                if (same(dest)) return null;
+                if (replace(dest)) return dest;
                 n++;
                 dest = Path.Combine(dir, baseName + " (" + n + ")" + ext);
             }
